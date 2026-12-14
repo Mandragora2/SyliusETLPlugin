@@ -35,6 +35,11 @@ final class CreatePipelineProcessor implements ProcessorInterface
             input: $data->getInput(),
         );
 
+        $scheduledAt = $data->getScheduledAt();
+        if ($scheduledAt !== null) {
+            $pipeline->plan($scheduledAt);
+        }
+
         return $this->decorated->process($pipeline, $operation, $context);
     }
 }
