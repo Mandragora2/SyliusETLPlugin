@@ -73,7 +73,7 @@ class Pipeline extends AbstractPipeline implements ResourceInterface
     protected \DateTimeImmutable $createdAt;
 
     #[ORM\Column(type: 'datetime_immutable', nullable: true, name: 'scheduled_at')]
-    protected ?\DateTimeImmutable $scheduledAt;
+    protected ?\DateTimeImmutable $scheduledAt = null;
 
     #[ORM\Column(type: 'datetime_immutable', nullable: true, name: 'started_at')]
     protected ?\DateTimeImmutable $startedAt;
